@@ -15,32 +15,10 @@
  */
 
 plugins {
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.aggregated.javadoc)
-    alias(libs.plugins.mavenPublication)
     alias(libs.plugins.mavenCentralPortal)
+    // Applied in the modules: loaded here once, so that the modules share the plugin classes (and Spotless' build service)
+    alias(libs.plugins.javaLib) apply false
+    alias(libs.plugins.jcommon) apply false
 }
 
-jcommon {
-    javaVersion = JavaVersion.VERSION_21
-
-    commonDependencies {
-        compileOnlyApi(libs.annotations)
-
-        testImplementation(platform(libs.junit.bom))
-        testImplementation(libs.junit.jupiter)
-        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    }
-}
-
-aggregatedJavadoc {
-    modules = listOf("org.jetbrains.annotations")
-}
-
-mavenPublication {
-    localRepository(mavenCentralPortal.stagingDirectory)
-    description("A library provides basic interfaces for serialization.")
-    apacheLicense()
-    developer("Siroshun09")
-    github("Siroshun09/Serialization")
-}
+centralPortal { modules(":serialization-core", ":serialization-annotation") }
